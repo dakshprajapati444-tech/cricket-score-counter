@@ -13,79 +13,98 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230f291c'/%3E%3Ccircle cx='90' cy='90' r='56' fill='%23dc2626'/%3E%3Cpath d='M52 54c28 26 50 48 76 74M44 68c28 26 50 48 76 74M64 44c28 26 50 48 76 74' stroke='%23fef2f2' stroke-width='5' stroke-dasharray='8 8' fill='none'/%3E%3C/svg%3E">
   <style>
     :root {
-      --bg: #eef2ed;
+      /* One Accent Color: Pitch Emerald */
+      --accent: #10b981;
+      --accent-strong: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.36);
+      --accent-glow: rgba(16, 185, 129, 0.28);
+
+      /* Typescale */
+      --text-xs: 0.6875rem;
+      --text-sm: 0.8125rem;
+      --text-base: 0.9375rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.5rem;
+      --text-2xl: 2.25rem;
+      --text-display: clamp(2.75rem, 12vw, 4rem);
+
+      /* Neutral Architectural Surfaces (Light) */
+      --bg: #f3f5f4;
       --surface: #ffffff;
-      --surface-muted: #e3e9e2;
-      --ink: #111c16;
-      --ink-muted: #4b5d53;
-      --border: rgba(17, 28, 22, 0.12);
+      --surface-muted: #e9eeeb;
+      --ink: #0b110e;
+      --ink-muted: #56635c;
+      --border: rgba(11, 17, 14, 0.1);
 
-      --board-bg: #0f291c;
-      --board-bg-2: #163a28;
-      --board-ink: #f7faf7;
-      --board-muted: rgba(247, 250, 247, 0.72);
-      --board-line: rgba(255, 255, 255, 0.13);
-      --board-accent: #f5b942;
+      --board-bg: #0a120e;
+      --board-bg-2: #111e18;
+      --board-ink: #f6faf7;
+      --board-muted: rgba(246, 250, 247, 0.68);
+      --board-line: rgba(255, 255, 255, 0.1);
+      --board-accent: #10b981;
 
-      --btn-1-bg: #15803d;
-      --btn-1-shadow: #0f5c2c;
-      --btn-2-bg: #0f766e;
-      --btn-2-shadow: #0a534e;
-      --btn-4-bg: #1d4ed8;
-      --btn-4-shadow: #153a9f;
-      --btn-6-bg: #c2410c;
-      --btn-6-shadow: #8c2e08;
-      --btn-wide-bg: #d97706;
-      --btn-wide-shadow: #9e5504;
-      --btn-nb-bg: #7c3aed;
-      --btn-nb-shadow: #5823b5;
+      /* Unified One-Accent Keypad Palette */
+      --btn-1-bg: #17211c;
+      --btn-1-shadow: #090e0b;
+      --btn-2-bg: #1f2d26;
+      --btn-2-shadow: #0d1410;
+      --btn-4-bg: #059669;
+      --btn-4-shadow: #046c4e;
+      --btn-6-bg: #10b981;
+      --btn-6-shadow: #059669;
+      --btn-wide-bg: #27322d;
+      --btn-wide-shadow: #121815;
+      --btn-nb-bg: #27322d;
+      --btn-nb-shadow: #121815;
       --btn-dot-bg: #ffffff;
-      --btn-dot-ink: #1b2a22;
-      --btn-dot-shadow: #c2cdc4;
-      --btn-dot-border: #cfd8d1;
-      --btn-wkt-bg: #dc2626;
-      --btn-wkt-shadow: #991b1b;
+      --btn-dot-ink: #0b110e;
+      --btn-dot-shadow: #cbd4cf;
+      --btn-dot-border: rgba(11, 17, 14, 0.12);
+      --btn-wkt-bg: #991b1b;
+      --btn-wkt-shadow: #631010;
 
-      --undo-bg: #1e2d25;
+      --undo-bg: #111815;
       --undo-ink: #f4f7f5;
-      --undo-shadow: #0e1612;
-      --undo-disabled-bg: #d8dfd9;
-      --undo-disabled-ink: #728278;
+      --undo-shadow: #050806;
+      --undo-disabled-bg: #e2e7e4;
+      --undo-disabled-ink: #76847d;
 
       --sheet-bg: #ffffff;
-      --input-bg: #f6f8f5;
-      --backdrop: rgba(8, 17, 12, 0.56);
-      --radius-lg: 20px;
+      --input-bg: #f6f8f7;
+      --backdrop: rgba(5, 10, 8, 0.62);
+      --radius-lg: 22px;
       --radius-md: 16px;
       --radius-sm: 12px;
+      --scroll-p: 0;
     }
 
     html[data-theme="dark"] {
-      --bg: #09110d;
-      --surface: #13211a;
-      --surface-muted: #1b2e24;
-      --ink: #f2f7f3;
-      --ink-muted: #98aea1;
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #060908;
+      --surface: #0e1411;
+      --surface-muted: #151f1a;
+      --ink: #f3f7f5;
+      --ink-muted: #8b9a92;
+      --border: rgba(255, 255, 255, 0.1);
 
-      --board-bg: #10241a;
-      --board-bg-2: #173425;
-      --board-line: rgba(255, 255, 255, 0.11);
+      --board-bg: #0b120f;
+      --board-bg-2: #121f19;
+      --board-line: rgba(255, 255, 255, 0.09);
 
-      --btn-dot-bg: #22352b;
-      --btn-dot-ink: #f0f6f2;
-      --btn-dot-shadow: #111c16;
-      --btn-dot-border: #30493c;
+      --btn-dot-bg: #19241f;
+      --btn-dot-ink: #f3f7f5;
+      --btn-dot-shadow: #080c0a;
+      --btn-dot-border: rgba(255, 255, 255, 0.11);
 
-      --undo-bg: #24382d;
+      --undo-bg: #19231e;
       --undo-ink: #f4f7f5;
-      --undo-shadow: #0f1914;
-      --undo-disabled-bg: #17241d;
-      --undo-disabled-ink: #728a7c;
+      --undo-shadow: #080c0a;
+      --undo-disabled-bg: #101714;
+      --undo-disabled-ink: #5d6e65;
 
-      --sheet-bg: #122119;
-      --input-bg: #1a2d23;
-      --backdrop: rgba(0, 0, 0, 0.68);
+      --sheet-bg: #0e1512;
+      --input-bg: #15201b;
+      --backdrop: rgba(0, 0, 0, 0.74);
     }
 
     *, *::before, *::after {
@@ -104,6 +123,7 @@
       background: var(--bg);
       color: var(--ink);
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: var(--text-base);
       overscroll-behavior: none;
       -webkit-font-smoothing: antialiased;
     }
@@ -115,13 +135,28 @@
       min-height: 100dvh;
     }
 
+    /* Scroll-linked hairline progress */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: calc(var(--scroll-p, 0) * 100%);
+      background: linear-gradient(90deg, var(--accent-strong), var(--accent));
+      z-index: 90;
+      pointer-events: none;
+      transition: width 60ms linear;
+    }
+
+    /* 12-Column Responsive Grid Shell */
     .app {
       width: 100%;
       max-width: 480px;
       height: 100vh;
       height: 100dvh;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto auto 1fr;
       padding:
         max(8px, env(safe-area-inset-top))
         max(12px, env(safe-area-inset-right))
@@ -132,13 +167,57 @@
       -webkit-user-select: none;
     }
 
-    /* Header */
+    .app > * {
+      grid-column: 1 / -1;
+    }
+
+    /* WebGL Hero Banner */
+    .hero-banner {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 80% 10%, rgba(16, 185, 129, 0.24), transparent 55%), #09100c;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 10px;
+      box-shadow: 0 8px 24px -12px rgba(6, 14, 10, 0.55);
+      transform: translateY(calc(var(--scroll-p, 0) * -4px));
+      transition: box-shadow 200ms ease, transform 80ms linear;
+    }
+
+    #webglHero {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-subline {
+      display: none;
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(246, 250, 247, 0.64);
+    }
+
+    /* Header inside WebGL Hero */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      min-height: 36px;
+      min-height: 34px;
       flex-shrink: 0;
     }
 
@@ -147,18 +226,19 @@
       align-items: center;
       gap: 7px;
       font-weight: 800;
-      font-size: 15px;
+      font-size: var(--text-base);
       letter-spacing: -0.02em;
+      color: #f6faf7;
       min-width: 0;
       white-space: nowrap;
     }
 
     .brand-dot {
-      width: 11px;
-      height: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #dc2626;
-      box-shadow: inset -2px -2px 0 rgba(0,0,0,0.22), 0 0 0 2px rgba(220,38,38,0.2);
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent), 0 0 0 3px rgba(16, 185, 129, 0.22);
       flex-shrink: 0;
     }
 
@@ -171,14 +251,16 @@
 
     .chip-btn {
       appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #f6faf7;
       font-family: inherit;
       font-size: 12px;
       font-weight: 700;
       padding: 5px 10px;
-      min-height: 33px;
+      min-height: 32px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
@@ -186,17 +268,27 @@
       gap: 4px;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 80ms ease, background 120ms ease;
+      transition: transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1), background 140ms ease, border-color 140ms ease;
       white-space: nowrap;
+    }
+
+    .sheet .chip-btn {
+      border-color: var(--border);
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-border);
     }
 
     .chip-btn.icon-only {
       padding: 5px 8px;
-      min-width: 33px;
+      min-width: 32px;
     }
 
     .chip-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.92);
     }
 
     .chip-btn svg {
@@ -835,12 +927,40 @@
       justify-content: center;
       gap: 2px;
       position: relative;
+      overflow: hidden;
       padding: 5px;
-      transition: transform 70ms ease, filter 70ms ease, box-shadow 70ms ease, opacity 120ms ease;
+      transition:
+        transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        filter 120ms ease,
+        box-shadow 120ms ease,
+        opacity 140ms ease;
+    }
+
+    .pad-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 90px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.18), transparent 70%);
+      opacity: 0;
+      transition: opacity 180ms ease;
+      pointer-events: none;
+    }
+
+    .pad-btn:hover:not(:disabled)::after,
+    .pad-btn:active:not(:disabled)::after {
+      opacity: 1;
+    }
+
+    .pad-btn:focus-visible,
+    .chip-btn:focus-visible,
+    .inn-tab:focus-visible,
+    .overs-panel:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     .pad-btn:active:not(:disabled) {
-      transform: translateY(3px) scale(0.985);
+      transform: translateY(3px) scale(0.975);
     }
 
     .pad-btn:disabled {
@@ -864,48 +984,51 @@
     }
 
     .pad-btn .sub {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      opacity: 0.88;
+      letter-spacing: 0.09em;
+      opacity: 0.82;
     }
 
     .b-1 {
       background: var(--btn-1-bg);
-      box-shadow: 0 4px 0 var(--btn-1-shadow), 0 8px 16px -10px rgba(21,128,61,0.55);
+      box-shadow: 0 4px 0 var(--btn-1-shadow), 0 8px 16px -10px rgba(0, 0, 0, 0.45);
     }
     .b-1:active:not(:disabled) { box-shadow: 0 1px 0 var(--btn-1-shadow); }
 
     .b-2 {
       background: var(--btn-2-bg);
-      box-shadow: 0 4px 0 var(--btn-2-shadow), 0 8px 16px -10px rgba(15,118,110,0.55);
+      box-shadow: 0 4px 0 var(--btn-2-shadow), 0 8px 16px -10px rgba(0, 0, 0, 0.45);
     }
     .b-2:active:not(:disabled) { box-shadow: 0 1px 0 var(--btn-2-shadow); }
 
     .b-4 {
-      background: var(--btn-4-bg);
-      box-shadow: 0 4px 0 var(--btn-4-shadow), 0 8px 16px -10px rgba(29,78,216,0.55);
+      background: linear-gradient(160deg, #059669 0%, #047857 100%);
+      box-shadow: 0 4px 0 var(--btn-4-shadow), 0 10px 20px -10px var(--accent-glow);
     }
     .b-4:active:not(:disabled) { box-shadow: 0 1px 0 var(--btn-4-shadow); }
 
     .b-6 {
-      background: var(--btn-6-bg);
-      box-shadow: 0 4px 0 var(--btn-6-shadow), 0 8px 16px -10px rgba(194,65,12,0.55);
+      background: linear-gradient(160deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 4px 0 var(--btn-6-shadow), 0 12px 22px -10px rgba(16, 185, 129, 0.5);
     }
     .b-6:active:not(:disabled) { box-shadow: 0 1px 0 var(--btn-6-shadow); }
 
-    .b-wide {
-      background: var(--btn-wide-bg);
-      box-shadow: 0 4px 0 var(--btn-wide-shadow), 0 8px 16px -10px rgba(217,119,6,0.5);
-    }
-    .b-wide:active:not(:disabled) { box-shadow: 0 1px 0 var(--btn-wide-shadow); }
-
+    .b-wide,
     .b-nb {
-      background: var(--btn-nb-bg);
-      box-shadow: 0 4px 0 var(--btn-nb-shadow), 0 8px 16px -10px rgba(124,58,237,0.5);
+      background: var(--btn-wide-bg);
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 4px 0 var(--btn-wide-shadow);
     }
-    .b-nb:active:not(:disabled) { box-shadow: 0 1px 0 var(--btn-nb-shadow); }
+    .b-wide:active:not(:disabled),
+    .b-nb:active:not(:disabled) { box-shadow: 0 1px 0 var(--btn-wide-shadow); }
+
+    .b-wide .sub,
+    .b-nb .sub {
+      color: var(--accent);
+      opacity: 1;
+    }
 
     .b-dot {
       background: var(--btn-dot-bg);
@@ -1793,44 +1916,128 @@
       line-height: 1.45;
     }
 
+    /* Staggered Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--stagger, 0) * 40ms);
+    }
+
+    .app.is-ready .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes sheetSlideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-backdrop.open .sheet {
+      animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .app.is-ready .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .sheet-backdrop.open .sheet {
+        animation: none;
+      }
+      .pad-btn, .chip-btn {
+        transition: none;
+      }
+    }
+
+    /* Desktop / Tablet 12-Column Split Workspace */
+    @media (min-width: 768px) {
+      body {
+        align-items: center;
+      }
+      .app {
+        max-width: 1080px;
+        height: auto;
+        min-height: min(740px, 94dvh);
+        grid-template-rows: auto auto 1fr;
+        gap: 16px;
+        padding: 20px 24px;
+      }
+      .hero-banner {
+        grid-column: 1 / -1;
+        padding: 14px 18px;
+        border-radius: 20px;
+      }
+      .hero-subline {
+        display: block;
+      }
+      .scoreboard {
+        grid-column: span 7;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px 20px;
+      }
+      .keypad {
+        grid-column: span 5;
+        min-height: 430px;
+      }
+      .innings-banner {
+        grid-column: 1 / -1;
+      }
+    }
+
     /* Short viewport tuning (e.g. compact Android 360x640) */
-    @media (max-height: 660px) {
-      .app { gap: 6px; padding-top: 6px; padding-bottom: 8px; }
-      .scoreboard { padding: 8px 12px 8px; }
-      .innings-switch { margin-bottom: 6px; padding: 2px; }
+    @media (max-height: 660px) and (max-width: 767px) {
+      .app { gap: 5px; padding-top: 5px; padding-bottom: 7px; }
+      .hero-banner { padding: 4px 8px; border-radius: 13px; }
+      .scoreboard { padding: 8px 12px 7px; }
+      .innings-switch { margin-bottom: 5px; padding: 2px; }
       .inn-tab { padding: 4px 7px; }
-      .score-figure { font-size: 40px; }
-      .overs-value { font-size: 22px; }
-      .chase-bar { margin-top: 6px; padding: 4px 8px; font-size: 10.5px; }
-      .stats-strip { margin-top: 6px; padding-top: 5px; }
+      .score-figure { font-size: 38px; }
+      .overs-value { font-size: 21px; }
+      .chase-bar { margin-top: 5px; padding: 4px 8px; font-size: 10.5px; }
+      .crease-bar { margin-top: 5px; padding: 4px 8px; font-size: 10.5px; }
+      .stats-strip { margin-top: 5px; padding-top: 5px; }
       .over-bar { margin-top: 5px; }
-      .keypad { gap: 6px; grid-template-rows: repeat(4, minmax(50px, 1fr)) minmax(44px, 0.72fr); }
-      .pad-btn .main { font-size: 26px; }
-      .pad-btn .main.word { font-size: 19px; }
+      .keypad { gap: 6px; grid-template-rows: repeat(4, minmax(46px, 1fr)) minmax(42px, 0.7fr); }
+      .pad-btn .main { font-size: 25px; }
+      .pad-btn .main.word { font-size: 18px; }
     }
   </style>
 </head>
 <body>
-  <main class="app" aria-label="Cricket Score Counter">
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Scorer</span>
-        <button class="live-dot-pill" id="liveBadgeBtn" type="button" hidden>LIVE</button>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <main class="app" id="appRoot" aria-label="Cricket Score Counter">
+    <div class="hero-banner reveal" style="--stagger:0;">
+      <canvas id="webglHero" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>Scorer</span>
+            <button class="live-dot-pill" id="liveBadgeBtn" type="button" hidden>LIVE</button>
+          </div>
+          <div class="topbar-actions">
+            <button class="chip-btn" id="teamsBtn" type="button" aria-label="Manage teams and players">Teams</button>
+            <button class="chip-btn" id="cardBtn" type="button" aria-label="View scorecard, share, and history">Card</button>
+            <button class="chip-btn icon-only" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+              <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+            <button class="chip-btn" id="newBtn" type="button" aria-label="Match settings or reset">New</button>
+          </div>
+        </header>
+        <div class="hero-subline">12-Column Stadium Console · Dual Innings · 10-Wicket Rules</div>
       </div>
-      <div class="topbar-actions">
-        <button class="chip-btn" id="teamsBtn" type="button" aria-label="Manage teams and players">Teams</button>
-        <button class="chip-btn" id="cardBtn" type="button" aria-label="View scorecard, share, and history">Card</button>
-        <button class="chip-btn icon-only" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
-          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <button class="chip-btn" id="newBtn" type="button" aria-label="Match settings or reset">New</button>
-      </div>
-    </header>
+    </div>
 
-    <section class="scoreboard" aria-live="polite" aria-atomic="false">
+    <section class="scoreboard reveal" style="--stagger:1;" aria-live="polite" aria-atomic="false">
       <div class="innings-switch" role="tablist" aria-label="Select innings">
         <button class="inn-tab active" id="innTab0" type="button" role="tab" aria-selected="true" data-innings="0">
           <span class="inn-name" id="innTab0Name">1st · Team A</span>
@@ -1890,40 +2097,40 @@
       <button type="button" id="bannerActionBtn">Start 2nd Innings</button>
     </div>
 
-    <section class="keypad" aria-label="Scoring buttons">
-      <button class="pad-btn b-1" type="button" data-action="run" data-runs="1">
+    <section class="keypad reveal" style="--stagger:2;" aria-label="Scoring buttons">
+      <button class="pad-btn b-1 reveal" style="--stagger:3;" type="button" data-action="run" data-runs="1">
         <span class="main">1</span>
         <span class="sub">Run</span>
       </button>
-      <button class="pad-btn b-2" type="button" data-action="run" data-runs="2">
+      <button class="pad-btn b-2 reveal" style="--stagger:4;" type="button" data-action="run" data-runs="2">
         <span class="main">2</span>
         <span class="sub">Runs</span>
       </button>
-      <button class="pad-btn b-4" type="button" data-action="run" data-runs="4">
+      <button class="pad-btn b-4 reveal" style="--stagger:5;" type="button" data-action="run" data-runs="4">
         <span class="main">4</span>
         <span class="sub">Four</span>
       </button>
-      <button class="pad-btn b-6" type="button" data-action="run" data-runs="6">
+      <button class="pad-btn b-6 reveal" style="--stagger:6;" type="button" data-action="run" data-runs="6">
         <span class="main">6</span>
         <span class="sub">Six</span>
       </button>
-      <button class="pad-btn b-wide" type="button" data-action="wide" data-extra="0">
+      <button class="pad-btn b-wide reveal" style="--stagger:7;" type="button" data-action="wide" data-extra="0">
         <span class="main word">Wide</span>
         <span class="sub">+1 · Rebowl</span>
       </button>
-      <button class="pad-btn b-nb" type="button" data-action="noball" data-extra="0">
+      <button class="pad-btn b-nb reveal" style="--stagger:8;" type="button" data-action="noball" data-extra="0">
         <span class="main word">No Ball</span>
         <span class="sub">+1 · Free Hit</span>
       </button>
-      <button class="pad-btn b-dot" type="button" data-action="dot">
+      <button class="pad-btn b-dot reveal" style="--stagger:9;" type="button" data-action="dot">
         <span class="main">0</span>
         <span class="sub">Dot Ball</span>
       </button>
-      <button class="pad-btn b-wkt" type="button" data-action="wicket">
+      <button class="pad-btn b-wkt reveal" style="--stagger:10;" type="button" data-action="wicket">
         <span class="main word">Wicket</span>
         <span class="sub" id="wktBtnSub">Out · 10 left</span>
       </button>
-      <button class="pad-btn b-undo" type="button" id="undoBtn" disabled>
+      <button class="pad-btn b-undo reveal" style="--stagger:11;" type="button" id="undoBtn" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 7v6h6"></path>
           <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
@@ -4771,6 +4978,155 @@
       if (initEvents.length > 0) {
         toastPill.textContent = 'Resumed · ' + initEvents[initEvents.length - 1].label;
       }
+
+      // Staggered Reveal
+      var appRoot = document.getElementById('appRoot');
+      if (appRoot) {
+        if (typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(function () { appRoot.classList.add('is-ready'); });
+        } else {
+          appRoot.classList.add('is-ready');
+        }
+      }
+
+      // Pointer-sheen micro-interaction on keypad buttons
+      try {
+        var allPads = document.querySelectorAll('.pad-btn');
+        for (var pi = 0; pi < allPads.length; pi++) {
+          allPads[pi].addEventListener('pointermove', function (e) {
+            var rect = this.getBoundingClientRect();
+            if (!rect || !rect.width) return;
+            var x = ((e.clientX - rect.left) / rect.width) * 100;
+            var y = ((e.clientY - rect.top) / rect.height) * 100;
+            this.style.setProperty('--mx', x.toFixed(1) + '%');
+            this.style.setProperty('--my', y.toFixed(1) + '%');
+          });
+        }
+      } catch (_) {}
+
+      // Scroll-linked motion (window + open sheet scroll progress)
+      var scrollProgressVal = 0;
+      function updateScrollProgress(sourceEl) {
+        var p = 0;
+        if (sourceEl && sourceEl.scrollHeight > sourceEl.clientHeight) {
+          p = sourceEl.scrollTop / Math.max(1, sourceEl.scrollHeight - sourceEl.clientHeight);
+        } else if (document.documentElement) {
+          var docEl = document.documentElement;
+          var maxS = (docEl.scrollHeight || 0) - (window.innerHeight || docEl.clientHeight || 0);
+          if (maxS > 0) p = (window.scrollY || docEl.scrollTop || 0) / maxS;
+        }
+        scrollProgressVal = Math.max(0, Math.min(1, p));
+        if (document.documentElement && document.documentElement.style && document.documentElement.style.setProperty) {
+          document.documentElement.style.setProperty('--scroll-p', scrollProgressVal.toFixed(4));
+        }
+      }
+      if (typeof window.addEventListener === 'function') {
+        window.addEventListener('scroll', function () { updateScrollProgress(null); }, { passive: true });
+      }
+      try {
+        var allSheets = document.querySelectorAll('.sheet');
+        for (var si = 0; si < allSheets.length; si++) {
+          allSheets[si].addEventListener('scroll', function () { updateScrollProgress(this); }, { passive: true });
+        }
+      } catch (_) {}
+
+      // Lightweight WebGL1 Stadium Aurora Hero Shader
+      (function initWebGLHero() {
+        try {
+          var canvas = document.getElementById('webglHero');
+          if (!canvas || typeof canvas.getContext !== 'function') return;
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' }) ||
+                   canvas.getContext('experimental-webgl');
+          if (!gl) return;
+
+          var vSrc = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}';
+          var fSrc = [
+            'precision mediump float;',
+            'uniform vec2 u_res;',
+            'uniform float u_time;',
+            'uniform vec2 u_ptr;',
+            'uniform float u_scroll;',
+            'void main(){',
+            '  vec2 uv = gl_FragCoord.xy / max(u_res, vec2(1.0));',
+            '  float t = u_time * 0.45;',
+            '  float wave1 = sin(uv.x * 4.2 + t + uv.y * 1.8) * 0.5 + 0.5;',
+            '  float wave2 = cos(uv.x * 2.6 - t * 0.7 + uv.y * 3.1) * 0.5 + 0.5;',
+            '  float d = distance(uv, u_ptr);',
+            '  float glow = exp(-d * 3.2) * 0.55;',
+            '  float band = smoothstep(0.25, 0.95, wave1 * 0.6 + wave2 * 0.4) * (0.28 + u_scroll * 0.25);',
+            '  vec3 base = vec3(0.035, 0.062, 0.048);',
+            '  vec3 emerald = vec3(0.063, 0.725, 0.506);',
+            '  vec3 col = base + emerald * (band + glow * 0.45);',
+            '  gl_FragColor = vec4(col, 1.0);',
+            '}'
+          ].join('\n');
+
+          function compile(type, src) {
+            var s = gl.createShader(type);
+            gl.shaderSource(s, src);
+            gl.compileShader(s);
+            return s;
+          }
+          var prog = gl.createProgram();
+          gl.attachShader(prog, compile(gl.VERTEX_SHADER, vSrc));
+          gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fSrc));
+          gl.linkProgram(prog);
+          gl.useProgram(prog);
+
+          var buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+          var loc = gl.getAttribLocation(prog, 'p');
+          gl.enableVertexAttribArray(loc);
+          gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+          var uRes = gl.getUniformLocation(prog, 'u_res');
+          var uTime = gl.getUniformLocation(prog, 'u_time');
+          var uPtr = gl.getUniformLocation(prog, 'u_ptr');
+          var uScroll = gl.getUniformLocation(prog, 'u_scroll');
+
+          var ptrX = 0.78, ptrY = 0.35;
+          var heroEl = canvas.parentElement;
+          if (heroEl && heroEl.addEventListener) {
+            heroEl.addEventListener('pointermove', function (e) {
+              var r = heroEl.getBoundingClientRect();
+              if (r.width && r.height) {
+                ptrX = (e.clientX - r.left) / r.width;
+                ptrY = 1.0 - (e.clientY - r.top) / r.height;
+              }
+            });
+          }
+
+          function resizeCanvas() {
+            var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            var w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
+            var h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+            if (canvas.width !== w || canvas.height !== h) {
+              canvas.width = w;
+              canvas.height = h;
+              gl.viewport(0, 0, w, h);
+            }
+          }
+
+          var start = Date.now();
+          function draw() {
+            resizeCanvas();
+            gl.uniform2f(uRes, canvas.width, canvas.height);
+            gl.uniform1f(uTime, reduceMotion ? 0.0 : (Date.now() - start) / 1000);
+            gl.uniform2f(uPtr, ptrX, ptrY);
+            gl.uniform1f(uScroll, scrollProgressVal);
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            if (!reduceMotion && !document.hidden) {
+              requestAnimationFrame(draw);
+            }
+          }
+          draw();
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden && !reduceMotion) requestAnimationFrame(draw);
+          });
+        } catch (_) {}
+      })();
     })();
   </script>
 </body>
