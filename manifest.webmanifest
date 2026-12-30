@@ -1,0 +1,20 @@
+{
+  "name": "CRICSCORE PRO — Cricket Score Counter",
+  "short_name": "CRICSCORE PRO",
+  "description": "Professional mobile-first cricket scoring app with live sync, ball-by-ball commentary, analytics, wagon wheel, PDF export, and offline PWA support.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080B0A",
+  "theme_color": "#080B0A",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["sports", "utilities"]
+}
