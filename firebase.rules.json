@@ -1,0 +1,11 @@
+{
+  "rules": {
+    "matches": {
+      "$roomId": {
+        ".read": true,
+        ".write": "!data.exists() || data.child('meta/scorerToken').val() === newData.child('meta/scorerToken').val()",
+        ".validate": "newData.hasChildren(['meta', 'teams', 'innings']) && newData.child('meta/updatedAt').isNumber()"
+      }
+    }
+  }
+}
